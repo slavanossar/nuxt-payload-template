@@ -116,13 +116,21 @@ import type { Image } from "#payload-types";
 
 ### GraphQL Exports
 
-GraphQL documents are generated from the `.gql` files in `apps/nuxt/graphql`, and output to `apps/nuxt/graphql/exports.ts`. Payload writes its GraphQL schema to `apps/payloadcms/schema.graphql` during `generate:schema`, and codegen reads that file instead of a running GraphQL endpoint.
+GraphQL documents are generated from the `.gql` files in `apps/nuxt/graphql`, and output to `apps/nuxt/graphql/exports.ts` and `apps/nuxt/graphql/introspection.json`. Payload writes its GraphQL schema to `apps/payloadcms/schema.graphql` during `generate:schema`, and codegen reads that file instead of a running GraphQL endpoint.
+
+Running `pnpm dev` starts GraphQL Code Generator alongside Nuxt, generating these files on startup and regenerating them whenever a `.gql` file or the local schema changes. You can also run the watcher independently:
+
+```bash
+pnpm --filter nuxt generate:graphql:watch
+```
+
+To regenerate once:
 
 ```bash
 pnpm run generate --filter nuxt
 ```
 
-> 💡 Nuxt's generate script still queries Payload for `possibleTypes.json`, so make sure the Payload app is running (via dev server or otherwise)
+Nuxt's generator reads the local schema file, so it does not require the Payload server to be running.
 
 ### `usePayloadKeyPage` composable
 

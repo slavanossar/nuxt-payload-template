@@ -81,7 +81,7 @@ export default buildConfig({
   collections: Object.values(collections),
   globals: Object.values(globals),
   routes: {
-    api: process.env.NEXT_PUBLIC_PAYLOAD_API_ROUTE,
+    api: process.env.NEXT_PUBLIC_PAYLOAD_API_ROUTE || '/payload-api',
   },
   sharp,
   typescript: {

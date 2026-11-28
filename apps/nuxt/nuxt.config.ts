@@ -10,11 +10,13 @@ const {
   NODE_ENV,
   SITE_NAME,
   NEXT_PUBLIC_SITE_URL,
-  NEXT_PUBLIC_PAYLOAD_API_ROUTE,
   BLOB_STORE_ID,
   VERCEL_URL,
   VERCEL_BRANCH_URL,
 } = process.env
+
+const NEXT_PUBLIC_PAYLOAD_API_ROUTE =
+  process.env.NEXT_PUBLIC_PAYLOAD_API_ROUTE || '/payload-api'
 
 const isDev = NODE_ENV !== 'production'
 const siteUrl = NEXT_PUBLIC_SITE_URL

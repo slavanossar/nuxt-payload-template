@@ -7,7 +7,11 @@ const fetchDocument = <K extends CollectionSlugs>(
   id: string,
 ) => {
   return fetch(
-    [process.env.NEXT_PUBLIC_PAYLOAD_API_ROUTE, collection, id].join('/'),
+    [
+      process.env.NEXT_PUBLIC_PAYLOAD_API_ROUTE || '/payload-api',
+      collection,
+      id,
+    ].join('/'),
   )
     .then((res) => res.json())
     .then((doc: Config['collections'][K]) => doc)

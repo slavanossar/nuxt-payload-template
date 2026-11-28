@@ -290,8 +290,8 @@ export interface KeyPage {
    * A template must be selected to display relevant page fields. Changing the template on existing pages will result in data loss.
    */
   template: 'Home';
-  keyPageTitle: string;
-  keyPageUri?: string | null;
+  title: string;
+  uri?: string | null;
   meta?: {
     title?: string | null;
     description?: string | null;
@@ -467,8 +467,8 @@ export interface KeyPagesSelect<T extends boolean = true> {
         media?: T | {};
       };
   template?: T;
-  keyPageTitle?: T;
-  keyPageUri?: T;
+  title?: T;
+  uri?: T;
   meta?:
     | T
     | {

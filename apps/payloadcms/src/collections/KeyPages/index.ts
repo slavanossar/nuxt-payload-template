@@ -9,12 +9,16 @@ const uriMappings: Record<KeyPage['template'], string> = {
   Home: '/',
 }
 
+function getTitle(template?: KeyPage['template']) {
+  return template?.replace(/([A-Z])/g, ' $1').trim() ?? ''
+}
+
 const KeyPages: CollectionConfig = {
   slug: 'key-pages',
   admin: {
-    useAsTitle: 'keyPageTitle',
+    useAsTitle: 'title',
     group: '📄 Content',
-    defaultColumns: ['keyPageTitle', 'keyPageUri', 'id'],
+    defaultColumns: ['title', 'uri', 'id'],
     livePreview: {
       url: ({ data }) => {
         const url = new URL(process.env.NEXT_PUBLIC_SITE_URL)
@@ -30,7 +34,7 @@ const KeyPages: CollectionConfig = {
       breakpoints: livePreviewBreakpoints,
     },
   },
-  defaultSort: 'keyPageTitle',
+  defaultSort: 'title',
   access: {
     create: isSuperAdmin,
     read: () => true,
@@ -70,17 +74,18 @@ const KeyPages: CollectionConfig = {
       },
     },
     {
-      name: 'keyPageTitle',
+      name: 'title',
       label: 'Title',
       type: 'text',
       required: true,
       hooks: {
         beforeValidate: [
-          (({ data }) => {
-            if (!data?.template) return ''
-
-            return data.template.replace(/([A-Z])/g, ' $1').trim()
-          }) as FieldHook<KeyPage>,
+          (({ data, originalDoc }) =>
+            getTitle(data?.template ?? originalDoc?.template)) as FieldHook<KeyPage>,
+        ],
+        afterRead: [
+          // Older records have no stored title under the new field name.
+          (({ value, data }) => value ?? getTitle(data?.template)) as FieldHook<KeyPage>,
         ],
       },
       admin: {
@@ -90,7 +95,7 @@ const KeyPages: CollectionConfig = {
       },
     },
     {
-      name: 'keyPageUri',
+      name: 'uri',
       label: 'URI',
       type: 'text',
       virtual: true,

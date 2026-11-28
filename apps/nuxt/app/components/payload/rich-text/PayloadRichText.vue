@@ -117,7 +117,7 @@ export default defineComponent({
     function getInternalUrl(doc: LexicalInternalLinkNode['fields']['doc']) {
       switch (doc.relationTo) {
         case 'key-pages':
-          return doc.value.keyPageUri
+          return doc.value.uri
         default:
           return '/'
       }

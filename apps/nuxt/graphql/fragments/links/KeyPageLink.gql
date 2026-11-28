@@ -1,5 +1,5 @@
 fragment KeyPageLink on KeyPage {
   id
-  keyPageTitle
-  keyPageUri
+  keyPageTitle: title
+  keyPageUri: uri
 }

@@ -1275,8 +1275,8 @@ type KeyPage {
   updatedBy: Staff
   homeTemplateFields: KeyPage_HomeTemplateFields
   template: KeyPage_template!
-  keyPageTitle: String!
-  keyPageUri: String
+  title: String!
+  uri: String
   meta: KeyPage_Meta
   updatedAt: DateTime
   createdAt: DateTime
@@ -1376,8 +1376,8 @@ input KeyPage_where {
   updatedBy: KeyPage_updatedBy_operator
   homeTemplateFields__myTextField: KeyPage_homeTemplateFields__myTextField_operator
   template: KeyPage_template_operator
-  keyPageTitle: KeyPage_keyPageTitle_operator
-  keyPageUri: KeyPage_keyPageUri_operator
+  title: KeyPage_title_operator
+  uri: KeyPage_uri_operator
   meta__title: KeyPage_meta__title_operator
   meta__description: KeyPage_meta__description_operator
   meta__image: KeyPage_meta__image_operator
@@ -1429,7 +1429,7 @@ enum KeyPage_template_Input {
   Home
 }
 
-input KeyPage_keyPageTitle_operator {
+input KeyPage_title_operator {
   equals: String
   not_equals: String
   like: String
@@ -1439,7 +1439,7 @@ input KeyPage_keyPageTitle_operator {
   all: [String]
 }
 
-input KeyPage_keyPageUri_operator {
+input KeyPage_uri_operator {
   equals: String
   not_equals: String
   like: String
@@ -1516,8 +1516,8 @@ input KeyPage_where_and {
   updatedBy: KeyPage_updatedBy_operator
   homeTemplateFields__myTextField: KeyPage_homeTemplateFields__myTextField_operator
   template: KeyPage_template_operator
-  keyPageTitle: KeyPage_keyPageTitle_operator
-  keyPageUri: KeyPage_keyPageUri_operator
+  title: KeyPage_title_operator
+  uri: KeyPage_uri_operator
   meta__title: KeyPage_meta__title_operator
   meta__description: KeyPage_meta__description_operator
   meta__image: KeyPage_meta__image_operator
@@ -1533,8 +1533,8 @@ input KeyPage_where_or {
   updatedBy: KeyPage_updatedBy_operator
   homeTemplateFields__myTextField: KeyPage_homeTemplateFields__myTextField_operator
   template: KeyPage_template_operator
-  keyPageTitle: KeyPage_keyPageTitle_operator
-  keyPageUri: KeyPage_keyPageUri_operator
+  title: KeyPage_title_operator
+  uri: KeyPage_uri_operator
   meta__title: KeyPage_meta__title_operator
   meta__description: KeyPage_meta__description_operator
   meta__image: KeyPage_meta__image_operator
@@ -1563,8 +1563,8 @@ type KeyPagesDocAccessFields {
   updatedBy: KeyPagesDocAccessFields_updatedBy
   homeTemplateFields: KeyPagesDocAccessFields_homeTemplateFields
   template: KeyPagesDocAccessFields_template
-  keyPageTitle: KeyPagesDocAccessFields_keyPageTitle
-  keyPageUri: KeyPagesDocAccessFields_keyPageUri
+  title: KeyPagesDocAccessFields_title
+  uri: KeyPagesDocAccessFields_uri
   meta: KeyPagesDocAccessFields_meta
   updatedAt: KeyPagesDocAccessFields_updatedAt
   createdAt: KeyPagesDocAccessFields_createdAt
@@ -1714,49 +1714,49 @@ type KeyPagesDocAccessFields_template_Delete {
   permission: Boolean!
 }
 
-type KeyPagesDocAccessFields_keyPageTitle {
-  create: KeyPagesDocAccessFields_keyPageTitle_Create
-  read: KeyPagesDocAccessFields_keyPageTitle_Read
-  update: KeyPagesDocAccessFields_keyPageTitle_Update
-  delete: KeyPagesDocAccessFields_keyPageTitle_Delete
+type KeyPagesDocAccessFields_title {
+  create: KeyPagesDocAccessFields_title_Create
+  read: KeyPagesDocAccessFields_title_Read
+  update: KeyPagesDocAccessFields_title_Update
+  delete: KeyPagesDocAccessFields_title_Delete
 }
 
-type KeyPagesDocAccessFields_keyPageTitle_Create {
+type KeyPagesDocAccessFields_title_Create {
   permission: Boolean!
 }
 
-type KeyPagesDocAccessFields_keyPageTitle_Read {
+type KeyPagesDocAccessFields_title_Read {
   permission: Boolean!
 }
 
-type KeyPagesDocAccessFields_keyPageTitle_Update {
+type KeyPagesDocAccessFields_title_Update {
   permission: Boolean!
 }
 
-type KeyPagesDocAccessFields_keyPageTitle_Delete {
+type KeyPagesDocAccessFields_title_Delete {
   permission: Boolean!
 }
 
-type KeyPagesDocAccessFields_keyPageUri {
-  create: KeyPagesDocAccessFields_keyPageUri_Create
-  read: KeyPagesDocAccessFields_keyPageUri_Read
-  update: KeyPagesDocAccessFields_keyPageUri_Update
-  delete: KeyPagesDocAccessFields_keyPageUri_Delete
+type KeyPagesDocAccessFields_uri {
+  create: KeyPagesDocAccessFields_uri_Create
+  read: KeyPagesDocAccessFields_uri_Read
+  update: KeyPagesDocAccessFields_uri_Update
+  delete: KeyPagesDocAccessFields_uri_Delete
 }
 
-type KeyPagesDocAccessFields_keyPageUri_Create {
+type KeyPagesDocAccessFields_uri_Create {
   permission: Boolean!
 }
 
-type KeyPagesDocAccessFields_keyPageUri_Read {
+type KeyPagesDocAccessFields_uri_Read {
   permission: Boolean!
 }
 
-type KeyPagesDocAccessFields_keyPageUri_Update {
+type KeyPagesDocAccessFields_uri_Update {
   permission: Boolean!
 }
 
-type KeyPagesDocAccessFields_keyPageUri_Delete {
+type KeyPagesDocAccessFields_uri_Delete {
   permission: Boolean!
 }
 
@@ -1943,8 +1943,8 @@ type KeyPageVersion_Version {
   updatedBy: Staff
   homeTemplateFields: KeyPageVersion_Version_HomeTemplateFields
   template: KeyPageVersion_Version_template
-  keyPageTitle: String
-  keyPageUri: String
+  title: String
+  uri: String
   meta: KeyPageVersion_Version_Meta
   updatedAt: DateTime
   createdAt: DateTime
@@ -1987,8 +1987,8 @@ input versionsKeyPage_where {
   version__updatedBy: versionsKeyPage_version__updatedBy_operator
   version__homeTemplateFields__myTextField: versionsKeyPage_version__homeTemplateFields__myTextField_operator
   version__template: versionsKeyPage_version__template_operator
-  version__keyPageTitle: versionsKeyPage_version__keyPageTitle_operator
-  version__keyPageUri: versionsKeyPage_version__keyPageUri_operator
+  version__title: versionsKeyPage_version__title_operator
+  version__uri: versionsKeyPage_version__uri_operator
   version__meta__title: versionsKeyPage_version__meta__title_operator
   version__meta__description: versionsKeyPage_version__meta__description_operator
   version__meta__image: versionsKeyPage_version__meta__image_operator
@@ -2051,7 +2051,7 @@ enum versionsKeyPage_version__template_Input {
   Home
 }
 
-input versionsKeyPage_version__keyPageTitle_operator {
+input versionsKeyPage_version__title_operator {
   equals: String
   not_equals: String
   like: String
@@ -2061,7 +2061,7 @@ input versionsKeyPage_version__keyPageTitle_operator {
   all: [String]
 }
 
-input versionsKeyPage_version__keyPageUri_operator {
+input versionsKeyPage_version__uri_operator {
   equals: String
   not_equals: String
   like: String
@@ -2161,8 +2161,8 @@ input versionsKeyPage_where_and {
   version__updatedBy: versionsKeyPage_version__updatedBy_operator
   version__homeTemplateFields__myTextField: versionsKeyPage_version__homeTemplateFields__myTextField_operator
   version__template: versionsKeyPage_version__template_operator
-  version__keyPageTitle: versionsKeyPage_version__keyPageTitle_operator
-  version__keyPageUri: versionsKeyPage_version__keyPageUri_operator
+  version__title: versionsKeyPage_version__title_operator
+  version__uri: versionsKeyPage_version__uri_operator
   version__meta__title: versionsKeyPage_version__meta__title_operator
   version__meta__description: versionsKeyPage_version__meta__description_operator
   version__meta__image: versionsKeyPage_version__meta__image_operator
@@ -2181,8 +2181,8 @@ input versionsKeyPage_where_or {
   version__updatedBy: versionsKeyPage_version__updatedBy_operator
   version__homeTemplateFields__myTextField: versionsKeyPage_version__homeTemplateFields__myTextField_operator
   version__template: versionsKeyPage_version__template_operator
-  version__keyPageTitle: versionsKeyPage_version__keyPageTitle_operator
-  version__keyPageUri: versionsKeyPage_version__keyPageUri_operator
+  version__title: versionsKeyPage_version__title_operator
+  version__uri: versionsKeyPage_version__uri_operator
   version__meta__title: versionsKeyPage_version__meta__title_operator
   version__meta__description: versionsKeyPage_version__meta__description_operator
   version__meta__image: versionsKeyPage_version__meta__image_operator
@@ -6136,8 +6136,8 @@ type KeyPagesFields {
   updatedBy: KeyPagesFields_updatedBy
   homeTemplateFields: KeyPagesFields_homeTemplateFields
   template: KeyPagesFields_template
-  keyPageTitle: KeyPagesFields_keyPageTitle
-  keyPageUri: KeyPagesFields_keyPageUri
+  title: KeyPagesFields_title
+  uri: KeyPagesFields_uri
   meta: KeyPagesFields_meta
   updatedAt: KeyPagesFields_updatedAt
   createdAt: KeyPagesFields_createdAt
@@ -6287,49 +6287,49 @@ type KeyPagesFields_template_Delete {
   permission: Boolean!
 }
 
-type KeyPagesFields_keyPageTitle {
-  create: KeyPagesFields_keyPageTitle_Create
-  read: KeyPagesFields_keyPageTitle_Read
-  update: KeyPagesFields_keyPageTitle_Update
-  delete: KeyPagesFields_keyPageTitle_Delete
+type KeyPagesFields_title {
+  create: KeyPagesFields_title_Create
+  read: KeyPagesFields_title_Read
+  update: KeyPagesFields_title_Update
+  delete: KeyPagesFields_title_Delete
 }
 
-type KeyPagesFields_keyPageTitle_Create {
+type KeyPagesFields_title_Create {
   permission: Boolean!
 }
 
-type KeyPagesFields_keyPageTitle_Read {
+type KeyPagesFields_title_Read {
   permission: Boolean!
 }
 
-type KeyPagesFields_keyPageTitle_Update {
+type KeyPagesFields_title_Update {
   permission: Boolean!
 }
 
-type KeyPagesFields_keyPageTitle_Delete {
+type KeyPagesFields_title_Delete {
   permission: Boolean!
 }
 
-type KeyPagesFields_keyPageUri {
-  create: KeyPagesFields_keyPageUri_Create
-  read: KeyPagesFields_keyPageUri_Read
-  update: KeyPagesFields_keyPageUri_Update
-  delete: KeyPagesFields_keyPageUri_Delete
+type KeyPagesFields_uri {
+  create: KeyPagesFields_uri_Create
+  read: KeyPagesFields_uri_Read
+  update: KeyPagesFields_uri_Update
+  delete: KeyPagesFields_uri_Delete
 }
 
-type KeyPagesFields_keyPageUri_Create {
+type KeyPagesFields_uri_Create {
   permission: Boolean!
 }
 
-type KeyPagesFields_keyPageUri_Read {
+type KeyPagesFields_uri_Read {
   permission: Boolean!
 }
 
-type KeyPagesFields_keyPageUri_Update {
+type KeyPagesFields_uri_Update {
   permission: Boolean!
 }
 
-type KeyPagesFields_keyPageUri_Delete {
+type KeyPagesFields_uri_Delete {
   permission: Boolean!
 }
 
@@ -8584,8 +8584,8 @@ input mutationKeyPageInput {
   updatedBy: String
   homeTemplateFields: mutationKeyPage_HomeTemplateFieldsInput
   template: KeyPage_template_MutationInput!
-  keyPageTitle: String!
-  keyPageUri: String
+  title: String!
+  uri: String
   meta: mutationKeyPage_MetaInput
   updatedAt: String
   createdAt: String
@@ -8611,8 +8611,8 @@ input mutationKeyPageUpdateInput {
   updatedBy: String
   homeTemplateFields: mutationKeyPageUpdate_HomeTemplateFieldsInput
   template: KeyPageUpdate_template_MutationInput
-  keyPageTitle: String
-  keyPageUri: String
+  title: String
+  uri: String
   meta: mutationKeyPageUpdate_MetaInput
   updatedAt: String
   createdAt: String

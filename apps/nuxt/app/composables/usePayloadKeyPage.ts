@@ -59,7 +59,7 @@ export const usePayloadKeyPage = async <T extends KeyPage['template']>(
       ? useLivePreview({ initialData: doc, ...options.livePreview }).data
       : doc
 
-    usePayloadSeo(page, () => page.value.keyPageTitle)
+    usePayloadSeo(page, () => page.value.title)
     return computed(() => page.value)
   })
 }

@@ -4,10 +4,4 @@ fragment Image on Image {
   url
   width
   height
-  sizes {
-    opengraph {
-      url
-      width
-    }
-  }
 }

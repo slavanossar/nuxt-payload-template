@@ -3,7 +3,7 @@ fragment KeyPage on KeyPage {
   meta {
     description
     image {
-      ...Image
+      ...OpenGraphImage
     }
     title
   }

@@ -1,11 +1,11 @@
-import type { ImageFragment } from '#graphql/exports'
+import type { OpenGraphImageFragment } from '#graphql/exports'
 
 export const usePayloadSeo = (
   doc: MaybeRefOrGetter<{
     meta?: {
       title?: string
       description?: string
-      image?: ImageFragment
+      image?: OpenGraphImageFragment
     }
   }>,
   fallbackTitle: MaybeRefOrGetter<string>,

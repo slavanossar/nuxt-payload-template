@@ -1,0 +1,8 @@
+fragment OpenGraphImage on Image {
+  sizes {
+    opengraph {
+      url
+      width
+    }
+  }
+}

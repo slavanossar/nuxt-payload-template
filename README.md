@@ -67,11 +67,9 @@ Running `pnpm configure-env` will guide you through creating a `.env` file.
 
 | Variable                        | Default          | Description                                                 |
 | ------------------------------- | ---------------- | ----------------------------------------------------------- |
-| `NITRO_HOST`                    | `0.0.0.0`        | Host for Nuxt's Nitro server                                |
-| `NITRO_PORT`                    | `3000`           | Port used by Nitro's server                                 |
 | `SITE_NAME`                     | `Nuxt x Payload` | The title of the site (used for page title templates, etc.) |
 | `NEXT_PUBLIC_SITE_URL`          | -                | URL of the site, including protocol                         |
-| `PORT`                          | `3001`           | Port used by Payload's Next.js server                       |
+| `PORT`                          | `3001`           | Local port for Payload's Next.js server                       |
 | `NEXT_PUBLIC_PAYLOAD_API_ROUTE` | `/payload-api`   | Route used for Payload's API                                |
 | `DATABASE_MONGODB_URI`          | `mongodb://0.0.0.0/nuxt-payload` | MongoDB connection URL                         |
 | `PAYLOAD_SECRET`                | -                | A secret key used for encrypting Payload data/sessions      |

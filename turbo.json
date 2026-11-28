@@ -4,8 +4,7 @@
   "globalEnv": [
     "SITE_NAME",
     "NEXT_PUBLIC_SITE_URL",
-    "NEXT_PUBLIC_PAYLOAD_API_ROUTE",
-    "PORT"
+    "NEXT_PUBLIC_PAYLOAD_API_ROUTE"
   ],
   "globalPassThroughEnv": ["NODE_USE_SYSTEM_CA"],
   "tasks": {
@@ -15,11 +14,12 @@
     },
     "nuxt#dev": {
       "with": ["nuxt#generate:graphql:watch"],
-      "env": ["NITRO_HOST", "NITRO_PORT", "NUXT_SITE_ENV"],
+      "env": ["NUXT_SITE_ENV"],
       "passThroughEnv": ["NUXT_PAYLOADCMS_URL"]
     },
     "payloadcms#dev": {
       "passThroughEnv": [
+        "PORT",
         "DATABASE_MONGODB_URI",
         "DATABASE_NAME",
         "PAYLOAD_SECRET",
@@ -35,7 +35,7 @@
     "nuxt#build": {
       "dependsOn": ["^build"],
       "outputs": [".output/**", ".vercel/output/**"],
-      "env": ["NITRO_HOST", "NITRO_PORT", "NUXT_SITE_ENV"],
+      "env": ["NUXT_SITE_ENV"],
       "passThroughEnv": ["NUXT_PAYLOADCMS_URL"]
     },
     "payloadcms#build": {
@@ -56,11 +56,12 @@
       "persistent": true
     },
     "nuxt#start": {
-      "env": ["NITRO_HOST", "NITRO_PORT", "NUXT_SITE_ENV"],
+      "env": ["NUXT_SITE_ENV"],
       "passThroughEnv": ["NUXT_PAYLOADCMS_URL"]
     },
     "payloadcms#start": {
       "passThroughEnv": [
+        "PORT",
         "DATABASE_MONGODB_URI",
         "DATABASE_NAME",
         "PAYLOAD_SECRET",

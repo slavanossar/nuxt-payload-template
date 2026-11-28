@@ -13,6 +13,7 @@ import { seoPlugin } from '@payloadcms/plugin-seo'
 import { muxPlugin } from '@pro-laico/payload-mux'
 import { vercelBlobStorage } from '@payloadcms/storage-vercel-blob'
 
+import { ImageBlock, VideoBlock } from './blocks'
 import * as collections from './collections'
 import * as globals from './globals'
 
@@ -76,6 +77,7 @@ export default buildConfig({
     },
   }),
   editor: lexicalEditor({}),
+  blocks: [ImageBlock, VideoBlock],
   collections: Object.values(collections),
   globals: Object.values(globals),
   routes: {

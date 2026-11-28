@@ -1,16 +1,13 @@
 <template>
-  <PayloadBlockImage v-if="block?.blockType === 'imageBlock'" :block="block" />
-  <PayloadBlockVideo
-    v-else-if="block?.blockType === 'videoBlock'"
-    :block="block"
-  />
+  <PayloadBlock v-if="block" :block="block" :lazy="props.lazy" />
 </template>
 
 <script setup lang="ts">
-import type { ImageBlock, VideoBlock } from '#payload-types'
+import type { ImageBlockFragment, VideoBlockFragment } from '#graphql/exports'
 
 interface Props {
-  media: (ImageBlock | VideoBlock)[]
+  lazy?: boolean
+  media: (ImageBlockFragment | VideoBlockFragment)[]
 }
 
 const props = defineProps<Props>()

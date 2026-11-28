@@ -1,14 +1,15 @@
 <template>
-  <Component
-    :is="BlockComponents[props.block.blockType]"
+  <PayloadBlockImage
+    v-if="props.block.blockType === 'imageBlock' && 'image' in props.block"
     :block="props.block"
-    :sizes="props.block.blockType === 'imageBlock' ? props.sizes : undefined"
-    :min-resolution="
-      props.block.blockType === 'videoBlock' ? props.minResolution : undefined
-    "
-    :max-resolution="
-      props.block.blockType === 'videoBlock' ? props.maxResolution : undefined
-    "
+    :sizes="props.sizes"
+    :lazy="props.lazy"
+  />
+  <PayloadBlockVideo
+    v-else-if="props.block.blockType === 'videoBlock' && 'video' in props.block"
+    :block="props.block"
+    :min-resolution="props.minResolution"
+    :max-resolution="props.maxResolution"
   />
 </template>
 
@@ -16,9 +17,4 @@
 import type { PayloadBlockProps } from './types'
 
 const props = defineProps<PayloadBlockProps>()
-
-const BlockComponents = {
-  imageBlock: resolveComponent('payload/block/PayloadBlockImage'),
-  videoBlock: resolveComponent('payload/block/PayloadBlockVideo'),
-} as const
 </script>

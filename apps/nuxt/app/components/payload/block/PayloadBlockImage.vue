@@ -1,5 +1,9 @@
 <template>
-  <PayloadImage :image="block.image" :sizes="props.sizes" />
+  <PayloadImage
+    :image="props.block.image"
+    :sizes="props.sizes"
+    :lazy="props.lazy"
+  />
 </template>
 
 <script setup lang="ts">
@@ -7,6 +11,7 @@ import type { ImageBlockFragment } from '#graphql/exports'
 
 interface Props {
   sizes?: string
+  lazy?: boolean
   block: ImageBlockFragment
 }
 

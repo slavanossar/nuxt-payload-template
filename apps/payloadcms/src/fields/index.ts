@@ -1,5 +1,8 @@
+export { Colour } from './Colour'
 export { default as Image } from './Image'
+export { InternalLink } from './InternalLink'
 export { default as Media } from './Media'
 export { default as Slug } from './Slug'
+export { SVG } from './SVG'
 export { default as ValidatedURL } from './ValidatedURL'
 export { default as Video } from './Video'

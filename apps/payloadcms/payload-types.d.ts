@@ -65,7 +65,10 @@ export interface Config {
   auth: {
     staff: StaffAuthOperations;
   };
-  blocks: {};
+  blocks: {
+    imageBlock: ImageBlock;
+    videoBlock: VideoBlock;
+  };
   collections: {
     images: Image;
     'key-pages': KeyPage;
@@ -126,6 +129,16 @@ export interface StaffAuthOperations {
     email: string;
     password: string;
   };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ImageBlock".
+ */
+export interface ImageBlock {
+  image: string | Image;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'imageBlock';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -203,45 +216,6 @@ export interface Staff {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "key-pages".
- */
-export interface KeyPage {
-  id: string;
-  createdBy?: (string | null) | Staff;
-  updatedBy?: (string | null) | Staff;
-  homeTemplateFields?: {
-    myTextField?: string | null;
-    media?: (ImageBlock | VideoBlock)[] | null;
-  };
-  /**
-   * A template must be selected to display relevant page fields. Changing the template on existing pages will result in data loss.
-   */
-  template: 'Home';
-  keyPageTitle: string;
-  keyPageUri?: string | null;
-  meta?: {
-    title?: string | null;
-    description?: string | null;
-    /**
-     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
-     */
-    image?: (string | null) | Image;
-  };
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "ImageBlock".
- */
-export interface ImageBlock {
-  image: string | Image;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'imageBlock';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "VideoBlock".
  */
 export interface VideoBlock {
@@ -299,6 +273,35 @@ export interface MuxVideo {
   filesize?: number | null;
   width?: number | null;
   height?: number | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "key-pages".
+ */
+export interface KeyPage {
+  id: string;
+  createdBy?: (string | null) | Staff;
+  updatedBy?: (string | null) | Staff;
+  homeTemplateFields?: {
+    myTextField?: string | null;
+    media?: (ImageBlock | VideoBlock)[] | null;
+  };
+  /**
+   * A template must be selected to display relevant page fields. Changing the template on existing pages will result in data loss.
+   */
+  template: 'Home';
+  keyPageTitle: string;
+  keyPageUri?: string | null;
+  meta?: {
+    title?: string | null;
+    description?: string | null;
+    /**
+     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
+     */
+    image?: (string | null) | Image;
+  };
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -461,12 +464,7 @@ export interface KeyPagesSelect<T extends boolean = true> {
     | T
     | {
         myTextField?: T;
-        media?:
-          | T
-          | {
-              imageBlock?: T | ImageBlockSelect<T>;
-              videoBlock?: T | VideoBlockSelect<T>;
-            };
+        media?: T | {};
       };
   template?: T;
   keyPageTitle?: T;
@@ -480,24 +478,6 @@ export interface KeyPagesSelect<T extends boolean = true> {
       };
   updatedAt?: T;
   createdAt?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "ImageBlock_select".
- */
-export interface ImageBlockSelect<T extends boolean = true> {
-  image?: T;
-  id?: T;
-  blockName?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "VideoBlock_select".
- */
-export interface VideoBlockSelect<T extends boolean = true> {
-  video?: T;
-  id?: T;
-  blockName?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

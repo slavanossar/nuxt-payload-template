@@ -100,6 +100,9 @@ export default buildConfig({
             admin: {
               group: '🖼️ Media',
             },
+            access: {
+              read: () => true,
+            },
             upload: {
               disableLocalStorage: true,
               filesRequiredOnCreate: false,

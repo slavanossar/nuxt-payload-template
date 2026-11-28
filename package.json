@@ -24,17 +24,17 @@
   "devDependencies": {
     "configure-env": "^1.0.0",
     "dotenv-cli": "^11.1.0",
-    "eslint": "^10.14.0",
-    "eslint-config-prettier": "^10.1.8",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.1.9",
     "eslint-plugin-prettier": "^5.5.7",
     "husky": "^9.1.7",
-    "lint-staged": "^17.6.0",
-    "turbo": "^2.11.10",
+    "lint-staged": "^17.6.2",
+    "turbo": "^2.11.13",
     "typescript": "^6.0.3"
   },
   "dependencies": {
-    "graphql": "^16.14.2",
-    "prettier": "^3.9.10"
+    "graphql": "^16.15.0",
+    "prettier": "^3.10.1"
   },
   "pnpm": {
     "onlyBuiltDependencies": [

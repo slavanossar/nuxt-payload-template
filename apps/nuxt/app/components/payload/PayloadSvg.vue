@@ -1,7 +1,7 @@
 <template>
-  <svg
+  <Component
+    is="svg"
     v-if="svgData"
-    class="h-auto max-w-full"
     v-bind="svgData.attrs"
     v-html="svgData.html"
   />
@@ -10,26 +10,12 @@
 <script setup lang="ts">
 import type { SVGFragment } from '#graphql/exports'
 
-const props = defineProps<{ svg?: SVGFragment | null }>()
-const { siteUrl, payloadSvgBlobOrigin } = useRuntimeConfig().public
-const url = computed(() => {
-  if (!props.svg?.url) return
+interface PayloadSvgProps {
+  svg?: SVGFragment | null
+}
 
-  try {
-    const siteOrigin = new URL(siteUrl).origin
-    const asset = new URL(props.svg.url, siteOrigin)
-    if (
-      ['http:', 'https:'].includes(asset.protocol) &&
-      !asset.username &&
-      !asset.password &&
-      (asset.origin === siteOrigin || asset.origin === payloadSvgBlobOrigin)
-    ) {
-      return asset.href
-    }
-  } catch {
-    return
-  }
-})
+const props = defineProps<PayloadSvgProps>()
+const url = computed(() => props.svg?.url)
 
 const { data: svgData } = await useAsyncData(
   () => `payload-svg:${url.value ?? ''}`,
@@ -37,75 +23,36 @@ const { data: svgData } = await useAsyncData(
     if (!url.value) return false
 
     try {
-      const response = await fetch(url.value, {
+      const markup = await $fetch<string>(url.value, {
+        responseType: 'text',
         signal,
-        credentials: 'omit',
-        redirect: 'error',
       })
-      if (!response.ok) return false
-
-      return await parseSvg(await response.text())
+      return await parsePayloadSvg(markup)
     } catch {
       return false
     }
   },
 )
 
-async function parseSvg(markup: string) {
+async function parsePayloadSvg(markup: string) {
   const { optimize } = await import('svgo/browser')
+
   let attrs: Record<string, string> | undefined
 
   const { data } = optimize(markup, {
     plugins: [
-      {
-        name: 'removeEmbeddedHtml',
-        fn: () => ({
-          element: {
-            enter(node, parent) {
-              const name = node.name.split(':').pop()?.toLowerCase()
-              if (
-                name &&
-                [
-                  'foreignobject',
-                  'animate',
-                  'animatecolor',
-                  'animatemotion',
-                  'animatetransform',
-                  'set',
-                ].includes(name)
-              ) {
-                parent.children = parent.children.filter(
-                  (child) => child !== node,
-                )
-              }
-              if (name === 'desc' || name === 'title') {
-                node.children = node.children.filter(
-                  (child) => child.type === 'text',
-                )
-              }
-            },
-          },
-        }),
-      },
       'removeScripts',
-      {
-        name: 'removeUnknownsAndDefaults',
-        params: {
-          defaultAttrs: false,
-          uselessOverrides: false,
-        },
-      },
       {
         name: 'extractSvg',
         fn(root) {
-          const svg = root.children.find(
+          const element = root.children.find(
             (node) => node.type === 'element' && node.name === 'svg',
           )
-          if (svg?.type !== 'element') return
+          if (element?.type !== 'element') return
 
-          attrs = svg.attributes
-          svg.attributes = {}
-          root.children = [svg]
+          attrs = element.attributes
+          element.attributes = {}
+          root.children = [element]
         },
       },
     ],

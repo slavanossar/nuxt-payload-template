@@ -99,6 +99,9 @@ importers:
       slate:
         specifier: ^0.146.0
         version: 0.146.0
+      svgo:
+        specifier: 4.1.0
+        version: 4.1.0
       tailwindcss:
         specifier: ^4.3.3
         version: 4.3.3

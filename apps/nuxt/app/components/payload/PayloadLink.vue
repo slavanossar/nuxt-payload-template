@@ -1,6 +1,6 @@
 <template>
   <NuxtLink :to="to">
-    {{ label }}
+    <slot :label="label" :to="to">{{ label }}</slot>
   </NuxtLink>
 </template>
 

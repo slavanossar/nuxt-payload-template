@@ -14,6 +14,7 @@
       "persistent": true
     },
     "nuxt#dev": {
+      "with": ["nuxt#generate:graphql:watch"],
       "env": ["NITRO_HOST", "NITRO_PORT", "NUXT_SITE_ENV"],
       "passThroughEnv": ["NUXT_PAYLOADCMS_URL"]
     },
@@ -68,6 +69,10 @@
         "BLOB_*",
         "MUX_*"
       ]
+    },
+    "nuxt#generate:graphql:watch": {
+      "cache": false,
+      "persistent": true
     },
     "generate": {
       "cache": false

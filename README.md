@@ -148,6 +148,8 @@ const fields = computed(() => doc.value?.homeTemplateFields);
 
 `vercel.json` deploys Nuxt and Payload as two services and routes `/admin`, `/payload-api`, and `/_next` to Payload. The Nuxt service receives `NUXT_PAYLOADCMS_URL` from that binding, which server-side GraphQL uses at runtime. Upload collections (`images`, `svgs`) use the Vercel Blob storage plugin when `BLOB_READ_WRITE_TOKEN` is set.
 
+For absolute image URLs, add the deployment hostname and any Blob hostname used by uploads to `images.domains` in the root `vercel.json`. Keep the configured widths and quality in sync with Nuxt Image.
+
 ### Globals
 
 Globals data is located in the `~/stores/globals` store, and is preloaded during SSR (see `apps/nuxt/app.vue`).

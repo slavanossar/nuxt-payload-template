@@ -51,5 +51,12 @@
       "source": "/(.*)",
       "destination": { "service": "nuxt" }
     }
-  ]
+  ],
+  "images": {
+    "domains": [],
+    "sizes": [640, 768, 1024, 1280, 1440, 1536],
+    "qualities": [75],
+    "formats": ["image/webp"],
+    "minimumCacheTTL": 2592000
+  }
 }

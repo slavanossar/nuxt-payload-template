@@ -93,6 +93,13 @@ export default buildConfig({
     },
   },
   plugins: [
+    seoPlugin({
+      collections: ['key-pages'],
+      globals: ['site-settings'],
+      uploadsCollection: 'images',
+      // generateTitle: ({ doc }) => `${doc?.title?.value} | ${process.env.SITE_NAME}`,
+      tabbedUI: true,
+    }),
     authorshipPlugin(),
     muxPlugin({
       enabled: true,
@@ -188,13 +195,6 @@ export default buildConfig({
         {} as Record<string, { prefix: string }>,
       ),
       token: process.env.BLOB_READ_WRITE_TOKEN,
-    }),
-    seoPlugin({
-      collections: ['key-pages'],
-      globals: ['site-settings'],
-      uploadsCollection: 'images',
-      // generateTitle: ({ doc }) => `${doc?.title?.value} | ${process.env.SITE_NAME}`,
-      tabbedUI: true,
     }),
   ],
 })

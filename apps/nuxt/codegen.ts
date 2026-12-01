@@ -11,6 +11,7 @@ const config: CodegenConfig = {
         maybeValue: 'T',
         scalars: {
           DateTime: 'string',
+          EmailAddress: 'string',
         },
       },
     },

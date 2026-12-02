@@ -103,9 +103,7 @@ export default defineNuxtConfig({
       minimumCacheTTL: 60 * 60 * 24 * 30,
     },
   },
-  robots: {
-    disallow: ['/admin', NEXT_PUBLIC_PAYLOAD_API_ROUTE],
-  },
+  robots: {},
   site: {
     url: siteUrl,
     name: SITE_NAME,

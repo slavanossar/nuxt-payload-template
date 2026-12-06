@@ -57,6 +57,7 @@ export default defineNuxtConfig({
     '@pinia/nuxt',
     '@nuxtjs/seo',
     '@vercel/analytics/nuxt',
+    '@vercel/speed-insights',
     '@vueuse/nuxt',
     'motion-v/nuxt',
     'nuxt-svgo',

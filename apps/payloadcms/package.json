@@ -20,26 +20,26 @@
     "start": "cross-env NODE_OPTIONS=--no-deprecation next start"
   },
   "devDependencies": {
-    "@types/node": "^24.19.4",
+    "@types/node": "^24.19.5",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
-    "eslint-config-next": "^16.4.6",
+    "eslint-config-next": "^16.5.1",
     "ts-node": "^10.9.2"
   },
   "dependencies": {
-    "@payloadcms/db-mongodb": "^3.94.2",
-    "@payloadcms/next": "^3.94.2",
-    "@payloadcms/plugin-seo": "^3.94.2",
-    "@payloadcms/richtext-lexical": "^3.94.2",
-    "@payloadcms/storage-vercel-blob": "^3.94.2",
-    "@pro-laico/payload-mux": "^0.8.5",
+    "@payloadcms/db-mongodb": "^3.96.0",
+    "@payloadcms/next": "^3.96.0",
+    "@payloadcms/plugin-seo": "^3.96.0",
+    "@payloadcms/richtext-lexical": "^3.96.0",
+    "@payloadcms/storage-vercel-blob": "^3.96.0",
+    "@pro-laico/payload-mux": "^0.8.7",
     "cross-env": "^10.1.0",
-    "next": "^16.4.6",
-    "node-html-parser": "^9.0.7",
-    "payload": "^3.94.2",
+    "next": "^16.5.1",
+    "node-html-parser": "^9.0.17",
+    "payload": "^3.96.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "sharp": "0.35.5",
+    "sharp": "0.35.6",
     "slugify": "^1.6.9"
   }
 }

@@ -15,7 +15,7 @@
     "generate:schema": "cross-env NODE_OPTIONS=--no-deprecation payload-graphql generate:schema",
     "regenerate-image-sizes": "cross-env payload run scripts/regenerate-image-sizes.ts",
     "seed": "cross-env payload run scripts/seed.ts",
-    "lint": "cross-env NODE_OPTIONS=--no-deprecation next lint",
+    "lint": "eslint .",
     "payload": "dotenv -e ../../.env -- cross-env NODE_OPTIONS=--no-deprecation payload",
     "start": "cross-env NODE_OPTIONS=--no-deprecation next start"
   },

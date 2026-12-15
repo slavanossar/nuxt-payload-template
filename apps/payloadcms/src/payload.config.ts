@@ -55,6 +55,7 @@ export default buildConfig({
   admin: {
     avatar: 'default',
     components: {
+      providers: ['~/components/VercelToolbarProvider.tsx'],
       graphics: {
         Icon: {
           path: '~/graphics/Icon.tsx',

@@ -1,4 +1,5 @@
 import { withPayload } from '@payloadcms/next/withPayload'
+import createWithVercelToolbar from '@vercel/toolbar/plugins/next'
 
 const siteHostname = (() => {
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL
@@ -18,4 +19,6 @@ const nextConfig = {
   allowedDevOrigins: siteHostname ? [siteHostname] : [],
 }
 
-export default withPayload(nextConfig)
+const withVercelToolbar = createWithVercelToolbar()
+
+export default withPayload(withVercelToolbar(nextConfig))

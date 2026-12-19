@@ -12,9 +12,13 @@
 </template>
 
 <script lang="ts" setup>
+import { provideSSRWidth } from '@vueuse/core'
+
 import { useGlobalsStore } from '~/stores/globals'
 
 import type { UseSeoMetaInput } from '@unhead/vue'
+
+provideSSRWidth(390)
 
 const config = useRuntimeConfig()
 

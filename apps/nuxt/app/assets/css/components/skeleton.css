@@ -1,0 +1,13 @@
+.skeleton {
+  @apply bg-linear-to-r from-black/2 via-black/5 to-black/2 bg-size-[1000px_1px] bg-repeat motion-safe:animate-[skeleton-shimmer_1.5s_linear_infinite];
+}
+
+@keyframes skeleton-shimmer {
+  0% {
+    background-position: 0px top;
+  }
+
+  100% {
+    background-position: 1000px top;
+  }
+}

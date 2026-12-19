@@ -20,6 +20,7 @@
 
 /** Components */
 @import './components/grid.css' layer(components);
+@import './components/skeleton.css' layer(components);
 
 /** Utilities */
 @import './utilities/typography.css';
